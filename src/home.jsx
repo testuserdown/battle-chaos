@@ -7,27 +7,34 @@ import { RiTwitterXFill } from "react-icons/ri";
 import { GiRaiseZombie } from "react-icons/gi";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import "./components/index.scss"
+import "./components/index.scss";
+
+const ENV = window.__ENV || {};
+const TITLE = ENV.TITLE || "Battle of Chaos";
+const X = ENV.X || "https://x.com/new";
 
 export function App() {
   const navigate = useNavigate();
   const [selectedHero, setSelectedHero] = useState(null);
   const [showHeroModal, setShowHeroModal] = useState(false);
 
-  const startGame = () =>{
+  const startGame = () => {
     navigate(`/game/${selectedHero.id}`);
-    setShowHeroModal(false)
-  }
-  
+    setShowHeroModal(false);
+  };
+
   return (
     <div className="intro-wrapper">
       <div className="w100 df aic jcc pd-20 navbar">
         <div className="w100 df aic jcsb">
-          <h1>Battle of Chaos</h1>
+          <h1>{TITLE}</h1>
           <div className="df aic gap-20">
             <u>About Game</u>
             <u>Token Info</u>
-            <button className="df aic gap-15">
+            <button
+              className="df aic gap-15"
+              onClick={() => window.open(X, "_blank")}
+            >
               Contact Us <RiTwitterXFill />
             </button>
           </div>
@@ -43,7 +50,10 @@ export function App() {
               Sign in to pre-register now and prepare for the battle. Sign in to
               pre-register now and prepare for the battle
             </p>
-            <button className="start-button" onClick={() => setShowHeroModal(true)}>
+            <button
+              className="start-button"
+              onClick={() => setShowHeroModal(true)}
+            >
               Start Game
             </button>
           </div>
@@ -155,10 +165,7 @@ export function App() {
               </div>
             ))}
           </div>
-          <button
-            className="start-buton"
-            onClick={startGame}
-          >
+          <button className="start-buton" onClick={startGame}>
             Select and Play
           </button>
         </div>
